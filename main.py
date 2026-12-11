@@ -22,7 +22,11 @@ The sniper wins on every axis: it is the only one whose gross trading
 PnL beats its fees, and its drawdown is a quarter of the broad spread's.
 The broad spread trades the most coins but its 39% win rate cannot carry
 the fee drag; the momentum leg buys tops (24.7% win rate) and its pyramid
-adds triple the curve fees.
+adds triple the curve fees. A small sweep around the sniper then tightened
+max_hold 10 -> 6 slots (win rate 53.5% -> 55.8%, net PnL -0.0315 ->
+-0.0273 SOL); the other sweep points moved PnL by less than 0.005 SOL,
+i.e. noise, so nothing else was tuned. The shipped parameters are the
+sniper's, tuned as above.
 
   A. Launch sniper -- buy a coin in its first 3 slots, but only when the
      opening tape already shows honest demand (creator skin in the game,
@@ -81,7 +85,7 @@ PARAMS = {
     "stop_loss": 0.12,         # sell all at -12% under cost
     "trail": 0.10,             # trailing stop, arms at +10% over cost
     "trail_arm": 0.10,
-    "max_hold": 10,            # slots; exit unless up 5% by then
+    "max_hold": 6,             # slots; exit unless up 5% by then
     "hold_if_up": 0.05,
     "stale_slots": 300,        # slots with no trade -> exit
     "cooldown": 150,           # slots after an exit before re-entry
